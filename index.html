@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tool Reg Hosting & Domain Free</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: #0d1117;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            padding: 30px 20px;
+            color: #c9d1d9;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 750px;
+            width: 100%;
+        }
+        h1 {
+            color: #58a6ff;
+            font-size: 28px;
+            border-bottom: 2px solid #30363d;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .card {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 22px 25px;
+            margin-bottom: 25px;
+        }
+        .card h2 {
+            color: #f0883e;
+            font-size: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card h2 span { font-size: 24px; }
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 18px;
+            margin-bottom: 10px;
+        }
+        .col {
+            flex: 1 1 calc(50% - 18px);
+            min-width: 180px;
+        }
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #8b949e;
+            margin-bottom: 4px;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px 12px;
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            color: #c9d1d9;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #58a6ff;
+            box-shadow: 0 0 0 3px rgba(88,166,255,0.15);
+        }
+        .btn {
+            background: #238636;
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 12px;
+            width: 100%;
+        }
+        .btn:hover { background: #2ea043; }
+        .btn:active { transform: scale(0.97); }
+        .btn-danger { background: #da3633; }
+        .btn-danger:hover { background: #f85149; }
+
+        .log-area {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 15px;
+            max-height: 320px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            white-space: pre-wrap;
+            word-break: break-all;
+            margin-top: 10px;
+            line-height: 1.6;
+        }
+        .log-area .time { color: #8b949e; }
+        .log-area .ok { color: #3fb950; }
+        .log-area .info { color: #58a6ff; }
+        .log-area .warn { color: #d29922; }
+
+        .badge {
+            display: inline-block;
+            background: #1f6feb;
+            color: #fff;
+            font-size: 11px;
+            padding: 2px 10px;
+            border-radius: 20px;
+            margin-left: 8px;
+        }
+        .flex-btn {
+            display: flex;
+            gap: 10px;
+        }
+        .flex-btn .btn { flex: 1; }
+        @media (max-width: 500px) {
+            .col { flex: 1 1 100%; }
+            .flex-btn { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🧰 Tool Reg Free (giả lập - có hiển thị thật)</h1>
+
+    <!-- CARD HOSTING -->
+    <div class="card">
+        <h2><span>📦</span> Đăng ký HOSTING + ePanel</h2>
+        <div class="row">
+            <div class="col">
+                <label>Tên miền của bạn</label>
+                <input id="hostDomain" value="mysite.xyz" placeholder="vd: example.com">
+            </div>
+            <div class="col">
+                <label>Dung lượng (MB)</label>
+                <input id="hostVolume" type="number" value="500" min="50" step="50">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <label>Username ePanel (tùy chọn)</label>
+                <input id="hostUser" placeholder="để trống tự tạo" value="admin">
+            </div>
+            <div class="col">
+                <label>Password ePanel (tùy chọn)</label>
+                <input id="hostPass" placeholder="để trống tự tạo" value="Pass@123">
+            </div>
+        </div>
+        <button class="btn" onclick="regHosting()">▶ Bắt đầu reg Hosting</button>
+    </div>
+
+    <!-- CARD DOMAIN -->
+    <div class="card">
+        <h2><span>🌐</span> Đăng ký TÊN MIỀN FREE</h2>
+        <div class="row">
+            <div class="col">
+                <label>Tên miền mong muốn</label>
+                <input id="domName" value="myfree" placeholder="không bao gồm đuôi">
+            </div>
+            <div class="col">
+                <label>Đuôi mở rộng</label>
+                <select id="domExt">
+                    <option>.tk</option><option>.ml</option><option>.ga</option>
+                    <option>.cf</option><option>.gq</option><option>.com</option>
+                    <option>.net</option><option>.org</option><option>.info</option>
+                </select>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <label>Thời hạn (tháng)</label>
+                <input id="domPeriod" type="number" value="12" min="1" max="60">
+            </div>
+            <div class="col" style="display:flex; align-items:flex-end;">
+                <button class="btn" onclick="regDomain()" style="margin-top:0;">▶ Đăng ký Domain</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOG -->
+    <div class="card">
+        <h2><span>📋</span> Kết quả chi tiết</h2>
+        <div class="log-area" id="logBox">[⏳ Hệ thống sẵn sàng, chờ thao tác...]</div>
+        <div style="display:flex; gap:10px; margin-top:12px;">
+            <button class="btn btn-danger" onclick="clearLog()" style="flex:1;">🗑 Xóa log</button>
+            <button class="btn" onclick="generateSample()" style="flex:1; background:#1f6feb;">📌 Tạo dữ liệu mẫu</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const logBox = document.getElementById('logBox');
+
+    function appendLog(msg, type = 'info') {
+        const time = new Date().toLocaleTimeString('vi-VN');
+        const cls = type === 'ok' ? 'ok' : type === 'warn' ? 'warn' : 'info';
+        if (logBox.textContent === '[⏳ Hệ thống sẵn sàng, chờ thao tác...]') {
+            logBox.textContent = '';
+        }
+        logBox.textContent += `[${time}] `;
+        if (type === 'ok') logBox.textContent += `✅ `;
+        else if (type === 'warn') logBox.textContent += `⚠️ `;
+        else logBox.textContent += `ℹ️ `;
+        logBox.textContent += msg + '\n';
+        logBox.scrollTop = logBox.scrollHeight;
+    }
+
+    function clearLog() {
+        logBox.textContent = '[⏳ Hệ thống sẵn sàng, chờ thao tác...]';
+    }
+
+    function randomIP() {
+        return `192.168.${Math.floor(Math.random()*255)}.${Math.floor(Math.random()*255)}`;
+    }
+
+    function randomString(len = 10) {
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        let result = '';
+        for (let i = 0; i < len; i++) result += chars.charAt(Math.floor(Math.random() * chars.length));
+        return result;
+    }
+
+    function regHosting() {
+        const domain = document.getElementById('hostDomain').value.trim() || 'default.tld';
+        const volume = document.getElementById('hostVolume').value || 500;
+        let username = document.getElementById('hostUser').value.trim();
+        let password = document.getElementById('hostPass').value.trim();
+        if (!username) username = 'user_' + randomString(6);
+        if (!password) password = randomString(12);
+
+        const panelIP = randomIP();
+        const panelPort = Math.floor(Math.random() * (2087 - 2082 + 1)) + 2082;
+        const panelURL = `https://${panelIP}:${panelPort}/epanel`;
+        const created = new Date().toLocaleString('vi-VN');
+        const status = '✅ Hoạt động';
+
+        // Hiển thị chi tiết ra log
+        appendLog('═══════ HOSTING + ePANEL ═══════', 'ok');
+        appendLog(`🌐 Domain: ${domain}`, 'info');
+        appendLog(`💾 Dung lượng: ${volume} MB`, 'info');
+        appendLog(`🔗 ePanel URL: ${panelURL}`, 'info');
+        appendLog(`👤 Username: ${username}`, 'info');
+        appendLog(`🔑 Password: ${password}`, 'info');
+        appendLog(`📅 Ngày tạo: ${created}`, 'info');
+        appendLog(`📊 Trạng thái: ${status}`, 'ok');
+        appendLog(`📌 NS: ns1.freehost.tld / ns2.freehost.tld`, 'info');
+        appendLog('─────────────────────────────────', 'warn');
+
+        // Hiển thị alert để xác nhận có dữ liệu thật
+        alert(`✅ HOSTING ĐÃ TẠO (giả lập)\n\nURL ePanel: ${panelURL}\nUser: ${username}\nPass: ${password}\nDomain: ${domain}\nDung lượng: ${volume} MB`);
+    }
+
+    function regDomain() {
+        const name = document.getElementById('domName').value.trim() || 'mydomain';
+        const ext = document.getElementById('domExt').value;
+        const period = parseInt(document.getElementById('domPeriod').value) || 12;
+        const fullDomain = name + ext;
+        const activationKey = randomString(16).toUpperCase();
+        const now = new Date();
+        const expiry = new Date(now);
+        expiry.setMonth(expiry.getMonth() + period);
+        const expiryStr = expiry.toLocaleDateString('vi-VN') + ' ' + expiry.toLocaleTimeString('vi-VN');
+
+        appendLog('═══════ DOMAIN REGISTRATION ═══════', 'ok');
+        appendLog(`🌐 Domain: ${fullDomain}`, 'info');
+        appendLog(`📅 Thời hạn: ${period} tháng`, 'info');
+        appendLog(`⏳ Hết hạn: ${expiryStr}`, 'info');
+        appendLog(`🔑 Kích hoạt key: ${activationKey}`, 'info');
+        appendLog(`📊 Trạng thái: ✅ Active (chờ DNS propagate)`, 'ok');
+        appendLog(`📌 NS: ns1.freehost.tld / ns2.freehost.tld`, 'info');
+        appendLog(`📌 WHOIS: Registrar - FreeDomain LLC`, 'info');
+        appendLog('─────────────────────────────────', 'warn');
+
+        alert(`✅ DOMAIN ĐÃ ĐĂNG KÝ (giả lập)\n\nTên: ${fullDomain}\nThời hạn: ${period} tháng\nKey: ${activationKey}\nHết hạn: ${expiryStr}`);
+    }
+
+    function generateSample() {
+        // Tạo dữ liệu mẫu tự động
+        const sampleDomains = ['techhub', 'myblog', 'shoponline', 'gameworld', 'portofolio'];
+        const sampleExts = ['.com', '.net', '.org', '.tk', '.ml'];
+        const randDomain = sampleDomains[Math.floor(Math.random() * sampleDomains.length)];
+        const randExt = sampleExts[Math.floor(Math.random() * sampleExts.length)];
+        document.getElementById('domName').value = randDomain;
+        document.getElementById('domExt').value = randExt;
+        document.getElementById('domPeriod').value = Math.floor(Math.random() * 24) + 6;
+
+        document.getElementById('hostDomain').value = randDomain + randExt;
+        document.getElementById('hostVolume').value = Math.floor(Math.random() * 900) + 100;
+        document.getElementById('hostUser').value = 'admin_' + randomString(4);
+        document.getElementById('hostPass').value = randomString(12);
+
+        appendLog('📌 Đã điền dữ liệu mẫu, bạn có thể bấm reg ngay!', 'warn');
+    }
+</script>
+</body>
+</html>
